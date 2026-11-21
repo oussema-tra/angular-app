@@ -1,0 +1,120 @@
+.conference-section {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.conference-section h2 {
+  color: #173b67;
+  margin-bottom: 20px;
+}
+
+.search-bar {
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.search-bar input:focus {
+  border-color: #2f6fb4;
+}
+
+.conference-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.conference-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid #2f6fb4;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.conference-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.conference-card.selected {
+  border-left-color: #f59e0b;
+  box-shadow: 0 0 0 2px #f59e0b, 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.conf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.conf-header h3 {
+  margin: 0;
+  color: #173b67;
+  font-size: 17px;
+}
+
+.badge {
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.description {
+  color: #555;
+  margin: 6px 0 12px;
+  font-size: 14px;
+}
+
+.conf-info {
+  display: flex;
+  gap: 18px;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-inscrire {
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-inscrire:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btn-inscrire:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.empty-message {
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  padding: 40px 0;
+  font-size: 16px;
+}

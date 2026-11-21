@@ -5,9 +5,11 @@ import { Navbar } from './components/navbar/navbar';
 import { Profile } from './components/profile/profile';
 import { Footer } from './components/footer/footer';
 import { Friends } from './components/friends/friends';
+import { Notifications } from './components/notifications/notifications';
+import { ConferenceList } from './components/conference-list/conference-list';
 
 @Component({
-  imports: [RouterOutlet, Header, Navbar, Profile, Friends,Notification,Footer],
+  imports: [RouterOutlet, Header, Navbar, Profile, Friends, Notifications, Footer, ConferenceList],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

@@ -1,0 +1,35 @@
+<section class="details-card">
+  <h2>📌 Détails de la conférence</h2>
+
+  <div class="detail-content">
+    <div class="detail-header">
+      <h3>{{ conference().title | uppercase }}</h3>
+      <span class="status-badge" [style.background]="getStatusColor()">
+        {{ getStatusText() }}
+      </span>
+    </div>
+
+    <p class="detail-description">{{ conference().description }}</p>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="label">📅 Date</span>
+        <span class="value">{{ conference().date | date: 'dd MMMM yyyy' }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">📍 Lieu</span>
+        <span class="value">{{ conference().place }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">👥 Participants</span>
+        <span class="value">{{ conference().nbParticipants }} / {{ conference().maxParticipants }}</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">🎟️ Places restantes</span>
+        <span class="value" [style.color]="getStatusColor()">
+          {{ getPlacesRestantes() }}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

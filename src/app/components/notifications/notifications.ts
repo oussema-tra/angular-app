@@ -2,11 +2,13 @@ import { Component, signal } from '@angular/core';
 
 @Component({
   imports: [],
-  selector: 'app-notications',
-  styleUrl: './notications.css',
-  templateUrl: './notications.html',
+  selector: 'app-notifications',
+  styleUrl: './notifications.css',
+  templateUrl: './notifications.html',
 })
-export class Notications {
+
+export class Notifications
+ {
   titre = 'Zone de notifications';
 
   notifications= signal([
