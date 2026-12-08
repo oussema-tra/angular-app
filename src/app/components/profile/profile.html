@@ -1,8 +1,31 @@
 <section class="card" id="profil">
-<div class="icon">#</div>
-<div>
-<h2>Profil utilisateur</h2>
-<p><strong>Nom :</strong> Ahmed </p>
-<p><strong>Email :</strong> Ahmed@esprit.tn </p>
-</div>
+  <div class="icon">👤</div>
+  <div class="profile-body">
+    <h2>Profil utilisateur</h2>
+    <p><strong>Nom :</strong> Ahmed</p>
+    <p><strong>Email :</strong> Ahmed&#64;esprit.tn</p>
+
+    <div class="program-section">
+      <h3>
+        Mon programme ({{ bookingService.reservedCount() }})
+      </h3>
+      @if (bookingService.reservedConferences().length === 0) {
+      <p class="empty-program">Aucune conférence réservée pour le moment.</p>
+      } @else {
+      <ul class="program-list">
+        @for (conf of bookingService.reservedConferences(); track conf.id) {
+        <li>
+          <div>
+            <strong>{{ conf.title }}</strong>
+            <span class="program-date">{{ conf.date | date: 'dd/MM/yyyy' }} — {{ conf.place }}</span>
+          </div>
+          <button type="button" class="btn-cancel" (click)="bookingService.cancelReservation(conf.id)">
+            Retirer
+          </button>
+        </li>
+        }
+      </ul>
+      }
+    </div>
+  </div>
 </section>

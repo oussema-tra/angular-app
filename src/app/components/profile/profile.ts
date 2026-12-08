@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { BookingService } from '../../services/booking.service';
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-profile',
   styleUrl: './profile.css',
   templateUrl: './profile.html',
 })
-export class Profile {}
+export class Profile {
+  protected readonly bookingService = inject(BookingService);
+}

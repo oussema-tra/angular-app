@@ -1,61 +1,61 @@
-<section class="conference-section">
+<section class="conference-section" id="conferences">
   <h2>📋 Liste des conférences à venir</h2>
 
   <!-- Barre de recherche -->
   <div class="search-bar">
-    <input
-      type="text"
-      [(ngModel)]="searchTerm"
-      placeholder="🔍 Rechercher une conférence..."
-    />
+    <input type="text" [(ngModel)]="searchTerm" placeholder="🔍 Rechercher une conférence..." />
   </div>
 
   <!-- Message si aucune conférence -->
-  @if (conferences().length === 0) {
-    <p class="empty-message">Aucune conférence enregistrée pour le moment.</p>
+  @if (conferenceService.conferences().length === 0) {
+  <p class="empty-message">Aucune conférence enregistrée pour le moment.</p>
   } @else {
-    <!-- Liste des conférences -->
-    <div class="conference-grid">
-      @for (conf of conferences() | search: searchTerm; track conf.id) {
-        <div class="conference-card" (click)="selectConference(conf)"
-             [class.selected]="selectedConference()?.id === conf.id">
-          <div class="conf-header">
-            <h3>{{ conf.title | uppercase }}</h3>
-            <span class="badge" [style.background]="getButtonColor(conf)">
-              @if (getPlacesRestantes(conf) > 0) {
-                {{ getPlacesRestantes(conf) }} places
-              } @else {
-                Complet
-              }
-            </span>
-          </div>
-          <p class="description">{{ conf.description }}</p>
-          <div class="conf-info">
-            <span>📅 {{ conf.date | date: 'dd MMMM yyyy' }}</span>
-            <span>📍 {{ conf.place }}</span>
-            <span>👥 {{ conf.nbParticipants }}/{{ conf.maxParticipants }}</span>
-          </div>
-          <button
-            class="btn-inscrire"
-            [style.background-color]="getButtonColor(conf)"
-            [disabled]="getPlacesRestantes(conf) <= 0"
-            (click)="inscrire(conf); $event.stopPropagation()"
-          >
+  <!-- Liste des conférences filtrées via le service -->
+  <div class="conference-grid">
+    @for (conf of conferenceService.filteredConferences(); track conf.id) {
+    <div class="conference-card" (click)="selectConference(conf)"
+      [class.selected]="conferenceService.selectedConference()?.id === conf.id">
+      <div class="conf-header">
+        <h3>{{ conf.title | uppercase }}</h3>
+        <div class="header-badges">
+          @if (bookingService.isReserved(conf.id)) {
+          <span class="badge reserved-badge">Inscrit ✓</span>
+          }
+          <span class="badge" [style.background]="getButtonColor(conf)">
             @if (getPlacesRestantes(conf) > 0) {
-              S'inscrire
+            {{ getPlacesRestantes(conf) }} places
             } @else {
-              Complet
+            Complet
             }
-          </button>
+          </span>
         </div>
-      } @empty {
-        <p class="empty-message">Aucune conférence ne correspond à votre recherche.</p>
-      }
+      </div>
+      <p class="description">{{ conf.description }}</p>
+      <div class="conf-info">
+        <span>📅 {{ conf.date | date: 'dd MMMM yyyy' }}</span>
+        <span>📍 {{ conf.place }}</span>
+        <span>👥 {{ conf.nbParticipants }}/{{ conf.maxParticipants }}</span>
+      </div>
+      <button class="btn-inscrire" [style.background-color]="getButtonColor(conf)"
+        [disabled]="getPlacesRestantes(conf) <= 0 && !bookingService.isReserved(conf.id)"
+        (click)="toggleInscription(conf); $event.stopPropagation()">
+        @if (bookingService.isReserved(conf.id)) {
+        Annuler l'inscription
+        } @else if (getPlacesRestantes(conf) > 0) {
+        S'inscrire
+        } @else {
+        Complet
+        }
+      </button>
     </div>
+    } @empty {
+    <p class="empty-message">Aucune conférence ne correspond à votre recherche.</p>
+    }
+  </div>
   }
 
-  <!-- Prosit 2 : Composant de détail -->
-  @if (selectedConference()) {
-    <app-conference-details [conference]="selectedConference()!" />
+  <!-- Prosit 2 : Composant de détail synchronisé via ConferenceService -->
+  @if (conferenceService.selectedConference(); as selected) {
+  <app-conference-details [conference]="selected" />
   }
 </section>

@@ -1,7 +1,9 @@
 <nav class="navbar">
-    @for(elt of links(); track  elt.name){
-     
-        <a>{{elt.name}}</a>
-    
-    }
+  @for (elt of links(); track elt.name) {
+    <a [routerLink]="elt.path" routerLinkActive="active">{{ elt.name }}</a>
+  }
+  <a routerLink="/profile" class="reservations-pill">
+    🎟️ Mes réservations
+    <span class="count-badge">{{ bookingService.reservedCount() }}</span>
+  </a>
 </nav>

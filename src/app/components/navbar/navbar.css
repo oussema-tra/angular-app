@@ -1,18 +1,40 @@
 .navbar {
-background: white;
-display: flex;
-justify-content: center;
-gap: 12px;
-padding: 14px;
-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
+
 .navbar a {
-color: #173b67;
-text-decoration: none;
-font-weight: bold;
-padding: 9px 16px;
-border-radius: 8px;
+  color: #173b67;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 9px 16px;
+  border-radius: 8px;
 }
-.navbar a:hover {
-background: #eaf2fb;
+
+.navbar a:hover,
+.navbar a.active {
+  background: #eaf2fb;
+}
+
+.reservations-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #eaf2fb;
+  border: 1px solid #c5dcf5;
+}
+
+.count-badge {
+  background: #173b67;
+  color: white;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: bold;
 }

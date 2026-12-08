@@ -1,0 +1,30 @@
+.error-card {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  border-left: 5px solid #e53e3e;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.error-card h2 {
+  margin-top: 0;
+  color: #173b67;
+}
+
+.btn-home {
+  display: inline-block;
+  margin-top: 12px;
+  background: #2f6fb4;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+.btn-home:hover {
+  opacity: 0.9;
+}
